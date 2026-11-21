@@ -1,0 +1,41 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CustomerController;
+
+
+Route::get('/customer/create', [CustomerController::class, 'create']);
+
+Route::post('/customer/save', [CustomerController::class, 'save']);
+
+
+
+Route::get('/', function () {
+    return view('home');
+});
+
+Route::get('/about', function () {
+    return view('about');
+});
+
+
+
+ 
+Route::get('/products', [ProductController::class, 'index']);
+Route::get('/products/create', [ProductController::class, 'prouduct_create']);
+
+
+Route::get('/profile/edit', [ProfileController::class, 'edit']);
+
+
+
+
+
+
+
+
+
+
+
