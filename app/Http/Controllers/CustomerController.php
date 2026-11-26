@@ -8,6 +8,13 @@ use App\Models\Customer;
 class CustomerController extends Controller
 {
 
+    public function index() {
+        $customers = Customer::all();
+        $title = "Customer List";
+
+        return view('customers.index', compact('customers', 'title'));
+    }
+
     public function create() {
         logger("User entered here.");
         return view('customers.create');
@@ -15,12 +22,6 @@ class CustomerController extends Controller
 
     public function save(Request $request) {
         Customer::create($request->all());
-
-
-//         echo $request->name;
-//         // echo $request->input('name');
-// die();
-        dd($request->all());
 
         dd('Saved');
     } 

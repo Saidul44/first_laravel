@@ -5,6 +5,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CustomerController;
 
+Route::get('/customers', [CustomerController::class, 'index']);
 
 Route::get('/customer/create', [CustomerController::class, 'create']);
 
