@@ -27,15 +27,20 @@
                     </tr>
                 </thead>
                 <tbody>
+                    
+                    @php
+                        $count = 0;
+                    @endphp
+
                     @foreach ($customers as $customer)
                         <tr>
-                            <td>1</td>
+                            <td>{{ ++$count }}</td>
                             <td>{{ $customer->name }}</td>
                             <td>{{ $customer->phone }}</td>
                             <td>Dhaka</td>
                             <td>
                                 <button class="btn btn-sm btn-warning">Edit</button>
-                                <button class="btn btn-sm btn-danger">Delete</button>
+                                <a href="/customers/{{ $customer->id }}/delete" class="btn btn-sm btn-danger">Delete</a>
                             </td>
                         </tr>
 

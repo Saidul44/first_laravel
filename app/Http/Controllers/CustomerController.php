@@ -26,5 +26,13 @@ class CustomerController extends Controller
         dd('Saved');
     } 
 
+    public function delete($id) {
+        $customer = Customer::find($id);
+        $customer->delete();
+
+        return redirect('/customers');
+
+        
+    } 
 
 }

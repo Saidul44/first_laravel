@@ -12,6 +12,12 @@ Route::get('/customer/create', [CustomerController::class, 'create']);
 Route::post('/customer/save', [CustomerController::class, 'save']);
 
 
+// Route::get('/customers/delete', [CustomerController::class, 'index']);
+
+Route::get('/customers/{id}/delete', [CustomerController::class, 'delete']);
+
+
+
 
 Route::get('/', function () {
     return view('home');
