@@ -39,7 +39,7 @@
                             <td>{{ $customer->phone }}</td>
                             <td>Dhaka</td>
                             <td>
-                                <button class="btn btn-sm btn-warning">Edit</button>
+                                <a href="/customers/{{ $customer->id }}/edit" class="btn btn-sm btn-primary">Edit</a>
                                 <a href="/customers/{{ $customer->id }}/delete" class="btn btn-sm btn-danger">Delete</a>
                             </td>
                         </tr>

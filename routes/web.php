@@ -16,6 +16,8 @@ Route::post('/customer/save', [CustomerController::class, 'save']);
 
 Route::get('/customers/{id}/delete', [CustomerController::class, 'delete']);
 
+Route::get('/customers/{id}/edit', [CustomerController::class, 'edit']);
+
 
 
 

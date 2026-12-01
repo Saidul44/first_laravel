@@ -35,4 +35,13 @@ class CustomerController extends Controller
         
     } 
 
+    public function edit($id) {
+        $customer = Customer::find($id);
+        
+        return view('customers.edit', ['customer' => $customer]);
+        
+    } 
+
 }
+
+// customers/1/edit
