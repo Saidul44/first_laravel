@@ -42,6 +42,14 @@ class CustomerController extends Controller
         
     } 
 
+    public function update(Request $request, $id)
+    {
+        Customer::where('id', $id)
+            ->update($request->except(['_method', '_token', 'submit']));
+
+         return redirect('/customers');
+    }
+
 }
 
 // customers/1/edit

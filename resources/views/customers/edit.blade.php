@@ -22,8 +22,10 @@
 
                     <div class="card-body">
 
-                        <form action="/customer/save" method="POST">
+                        <form action="/customers/{{ $customer->id }}" method="POST">
                             @csrf
+                            @method('PUT')
+
                             <!-- Name -->
                             <div class="mb-3">
                                 <label class="form-label">Full Name</label>
