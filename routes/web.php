@@ -4,6 +4,19 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CalculatorController;
+
+
+
+Route::get('/calculator', [CalculatorController::class, 'index']);
+
+Route::post('/calculator/save', [CalculatorController::class, 'save']);
+
+
+Route::get('/calculator/clear-history', [CalculatorController::class, 'clearHistory']);
+
+
+
 
 Route::get('/customers', [CustomerController::class, 'index']);
 
