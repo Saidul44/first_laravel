@@ -121,6 +121,16 @@
                     Enter amount and operator then click Calculate.
                 </div>
 
+                {{--@if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif--}}
+
                 <!-- Calculator Form -->
                 <form id="calculatorForm" action="/calculator/save" method="post">
                     @csrf
@@ -137,6 +147,10 @@
                                name="first_amount"
                                placeholder="Enter first amount"
                                required>
+
+                        @error('first_amount')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <!-- Operator -->
@@ -150,6 +164,10 @@
                                name="operator"
                                placeholder="Enter operator (+, -, *, /, %)"
                                required>
+                               
+                        @error('operator')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <!-- Second Amount -->

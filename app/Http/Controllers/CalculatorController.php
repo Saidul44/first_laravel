@@ -14,7 +14,18 @@ class CalculatorController extends Controller
     }
 
     public function save(Request $request) {
+
+        $validated = $request->validate([
+            'first_amount' => ['required', 'numeric:strict'],
+            'second_amount' => ['required'],
+            'operator' => ['required', 'max:1']
+
+        ]);
+
+
         $allData = $request->all();
+
+        // dd($allData);
 
         if ($request->operator == '+') {
             $rus = $request->first_amount + $request->second_amount;
