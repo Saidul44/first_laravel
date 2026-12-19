@@ -22,7 +22,6 @@ class CalculatorController extends Controller
 
         ]);
 
-
         $allData = $request->all();
 
         // dd($allData);

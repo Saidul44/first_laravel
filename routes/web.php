@@ -5,8 +5,11 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CalculatorController;
+use App\Http\Controllers\AIController;
 
 
+Route::get('/ai', [AIController::class, 'index']);
+Route::post('/ai/save', [AIController::class, 'save']);
 
 Route::get('/calculator', [CalculatorController::class, 'index']);
 
